@@ -1,0 +1,9 @@
+# @package _global_
+# FlexEvent + asymmetric-resolution fusion: ERA-Det without routing.
+recipe:
+  name: flexevent_arf
+dataset:
+  class_mode: 2class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_2class_global.pth

@@ -1,0 +1,21 @@
+name: dsec
+path: datasets/DSEC
+class_mode: 2class           # 2class: car, pedestrian; 8class: the seven annotated DSEC-Det classes
+
+sequence_length: 11
+resolution_hw: [215, 320]    # event grid
+downsample_by_factor_2: false
+# Resolution k of the frame over the event grid. 1: the 640 x 430 crop resized to 320 x 215 (FlexEvent); 2: the crop at
+# its native resolution (asymmetric-resolution fusion)
+image_scale: 1
+min_bbox_diag: 20
+min_bbox_height: 10
+num_us: -1                   # interframe evaluation: time after the frame in microseconds; -1: Global evaluation
+
+eval:
+  sampling: stream
+
+flexfuse:
+  dual_frequency:
+    high_window_ratio: 0.5   # length of event window B over that of window A
+    inference_seed: 42

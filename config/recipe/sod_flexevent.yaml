@@ -1,0 +1,10 @@
+# @package _global_
+# FlexEvent on PKU-DAVIS-SOD (dataset=sod), from the released eight-class weights.
+recipe:
+  name: sod_flexevent
+dataset:
+  class_mode: sod
+  image_scale: 1
+training:
+  init_checkpoint: checkpoints/flexevent_8class_global.pth
+  class_map: [[2], [0], [5, 6]]   # car, pedestrian, two-wheeler <- car, pedestrian, bicycle and motorcycle

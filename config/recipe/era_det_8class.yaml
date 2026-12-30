@@ -1,0 +1,12 @@
+# @package _global_
+# ERA-Det, eight-class protocol.
+recipe:
+  name: era_det_8class
+model:
+  era:
+    enable: true
+dataset:
+  class_mode: 8class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_8class_global.pth

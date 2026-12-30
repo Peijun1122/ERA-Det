@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "ERA-Det"
+type: software
+authors:
+  - family-names: Shi
+    given-names: Peijun
+    affiliation: Universiti Malaya
+repository-code: "https://github.com/Peijun1122/ERA-Det"
+license: MIT
+preferred-citation:
+  type: article
+  title: "RGB-Event Object Detection Across Operating Frequencies via Reliability-Supervised Routing and Asymmetric-Resolution Fusion"
+  status: preprint
+  year: 2026
+  url: "https://arxiv.org/abs/2610.26090"
+  identifiers:
+    - type: doi
+      value: 10.48550/arXiv.2610.26090
+  authors:
+    - family-names: Shi
+      given-names: Peijun
+      affiliation: Universiti Malaya
+    - family-names: Zhao
+      given-names: Jiannan
+      affiliation: Guangxi University
+    - family-names: Zhu
+      given-names: Xiujin
+      affiliation: Universiti Malaya
+    - family-names: Lao
+      given-names: Zhenguo
+      affiliation: Universiti Malaya
+    - family-names: Chow
+      given-names: Chee-Onn
+      affiliation: Universiti Malaya
+    - family-names: Wong
+      given-names: Wei Ru
+      affiliation: Universiti Malaya

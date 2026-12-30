@@ -1,0 +1,6 @@
+# @package _global_
+# FlexEvent Global, two classes: released weights, evaluation only.
+recipe:
+  name: 2class_global
+dataset:
+  class_mode: 2class

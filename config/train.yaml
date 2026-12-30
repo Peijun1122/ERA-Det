@@ -1,0 +1,75 @@
+defaults:
+  - dataset: dsec
+  - model: rnndet
+  - _self_
+  - recipe: era_det
+
+seed: 0
+precision: 16
+output_dir: outputs/${recipe.name}_s${seed}
+resume: null                 # last.ckpt of an interrupted training
+
+hardware:
+  gpus: 0
+  num_workers:
+    train: 16
+    eval: 4
+batch_size:
+  train: 16
+  eval: 0                    # 0: several sequences per batch, chosen from the number of sequences
+
+# Every model is fine-tuned from the weights of training.init_checkpoint with the same schedule.
+training:
+  init_checkpoint: ???
+  max_steps: 5000
+  learning_rate: 0.0001
+  new_lr_mult: 5.0           # learning-rate factor of the routing modules
+  weight_decay: 0.001
+  gradient_clip_val: 1.0
+  lr_scheduler:              # linear warm-up, then cosine decay to min_ratio of the peak
+    pct_start: 0.03
+    min_ratio: 0.01
+  ema:                       # moving average of the weights, which is validated and tested
+    decay: 0.9995
+    tau: 1000
+  fusion_loss_weight: 10.0   # gate loss of the base detector
+
+dataset:
+  train:
+    mixed:                   # shares of the streaming and the random samples in a batch
+      w_stream: 1
+      w_random: 1
+  data_augmentation:
+    random:
+      prob_hflip: 0.5
+      rotate:
+        prob: 0
+        min_angle_deg: 2
+        max_angle_deg: 6
+      zoom:
+        prob: 0.8
+        zoom_in:
+          weight: 8
+          factor: {min: 1, max: 1.5}
+        zoom_out:
+          weight: 2
+          factor: {min: 1, max: 1.2}
+    stream:
+      prob_hflip: 0.5
+      rotate:
+        prob: 0
+        min_angle_deg: 2
+        max_angle_deg: 6
+      zoom:
+        prob: 0.5
+        zoom_out:
+          factor: {min: 1, max: 1.2}
+
+validation:
+  every_n_steps: 1000
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

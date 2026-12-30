@@ -1,0 +1,9 @@
+# @package _global_
+# FlexEvent on PKU-DDD17-Car (dataset=ddd17), from the released two-class weights.
+recipe:
+  name: ddd17_flexevent
+dataset:
+  class_mode: 2class
+  image_scale: 1
+training:
+  init_checkpoint: checkpoints/flexevent_2class_global.pth

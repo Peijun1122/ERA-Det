@@ -1,0 +1,6 @@
+# @package _global_
+# FlexEvent Global, eight-class protocol: released weights, evaluation only.
+recipe:
+  name: 8class_global
+dataset:
+  class_mode: 8class

@@ -1,0 +1,12 @@
+# @package _global_
+# ERA-Det: asymmetric-resolution fusion and reliability-supervised routing.
+recipe:
+  name: era_det
+model:
+  era:
+    enable: true
+dataset:
+  class_mode: 2class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_2class_global.pth

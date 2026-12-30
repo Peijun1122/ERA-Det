@@ -1,0 +1,9 @@
+# @package _global_
+# FlexEvent + asymmetric-resolution fusion on PKU-DDD17-Car (dataset=ddd17); init_checkpoint: a flexevent_arf model.
+recipe:
+  name: ddd17_flexevent_arf
+dataset:
+  class_mode: 2class
+  image_scale: 2
+training:
+  init_checkpoint: ???

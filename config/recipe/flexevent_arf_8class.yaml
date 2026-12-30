@@ -1,0 +1,9 @@
+# @package _global_
+# FlexEvent + asymmetric-resolution fusion, eight-class protocol.
+recipe:
+  name: flexevent_arf_8class
+dataset:
+  class_mode: 8class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_8class_global.pth

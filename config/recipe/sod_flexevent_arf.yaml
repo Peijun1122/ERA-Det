@@ -1,0 +1,10 @@
+# @package _global_
+# FlexEvent + asymmetric-resolution fusion on PKU-DAVIS-SOD (dataset=sod); init_checkpoint: a flexevent_arf_8class model.
+recipe:
+  name: sod_flexevent_arf
+dataset:
+  class_mode: sod
+  image_scale: 2
+training:
+  init_checkpoint: ???
+  class_map: [[2], [0], [5, 6]]   # car, pedestrian, two-wheeler <- car, pedestrian, bicycle and motorcycle

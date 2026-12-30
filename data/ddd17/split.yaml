@@ -1,0 +1,19 @@
+# PKU-DDD17-Car split of CAFR (Cao et al., ECCV 2024; https://github.com/HuCaoFighting/FRN), by recording:
+# 7 recordings with 2241 samples for training, 7 recordings with 913 samples for testing, 704 by day and 209 at night.
+train:
+  - rec1487419513
+  - rec1487424147
+  - rec1487430438
+  - rec1487433587
+  - rec1487594667
+  - rec1487598202
+  - rec1487608147
+test_day:
+  - rec1487339175
+  - rec1487417411
+  - rec1487593224
+  - rec1487600962
+test_night:
+  - rec1487597945
+  - rec1487609463
+  - rec1487781509

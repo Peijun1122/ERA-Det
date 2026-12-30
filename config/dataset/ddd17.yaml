@@ -1,0 +1,20 @@
+name: ddd17
+path: datasets/PKU-DDD17-CAR # the dataset as distributed: aps_images/, dvs_events/, labels/, <recording>.txt
+class_mode: 2class           # the two-class head of DSEC-Det; PKU-DDD17-Car labels cars only (model class 0)
+
+sequence_length: 1           # samples are 1 to 2 s apart: one event window per sample
+resolution_hw: [260, 346]    # DAVIS346: frames and events share one pixel array
+downsample_by_factor_2: false
+image_scale: 1               # resolution k of the frame over the event grid (k > 1: the frame is upsampled)
+window_us: 20000             # event window A before the frame
+min_bbox_diag: 0
+min_bbox_height: 0
+num_us: -1
+
+eval:
+  sampling: stream
+
+flexfuse:
+  dual_frequency:
+    high_window_ratio: 0.5
+    inference_seed: 42

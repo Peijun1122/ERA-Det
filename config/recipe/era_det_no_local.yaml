@@ -1,0 +1,13 @@
+# @package _global_
+# Ablation: per-sample gate instead of weights per location, all training losses kept.
+recipe:
+  name: era_det_no_local
+model:
+  era:
+    enable: true
+    local_routing: false
+dataset:
+  class_mode: 2class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_2class_global.pth

@@ -1,0 +1,17 @@
+defaults:
+  - dataset: dsec
+  - model: rnndet
+  - _self_
+  - recipe: era_det
+
+checkpoint: ???              # checkpoint of train.py or released .pth file
+results_file: null           # JSON file of the metrics; null: print only
+precision: 16
+
+hardware:
+  gpus: 0
+  num_workers:
+    eval: 4
+
+batch_size:
+  eval: 0                    # 0: several sequences per batch, chosen from the number of sequences

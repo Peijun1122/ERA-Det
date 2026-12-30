@@ -1,0 +1,13 @@
+# @package _global_
+# Ablation: router without the observation statistics.
+recipe:
+  name: era_det_no_statistics
+model:
+  era:
+    enable: true
+    statistics: false
+dataset:
+  class_mode: 2class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_2class_global.pth

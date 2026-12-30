@@ -1,0 +1,16 @@
+# @package _global_
+# Ablation: weights per location trained by the detection loss alone.
+recipe:
+  name: era_det_no_supervision
+model:
+  era:
+    enable: true
+    loss:
+      aux: 0.0
+      route: 0.0
+      nce: 0.0
+dataset:
+  class_mode: 2class
+  image_scale: 2
+training:
+  init_checkpoint: checkpoints/flexevent_2class_global.pth
