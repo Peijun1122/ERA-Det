@@ -178,11 +178,25 @@ The results files hold AP between 0 and 1. The paper reports it in percent, as t
 
 ## Trained models
 
-The trained weights will be released upon acceptance.
+The [v1.0 release](https://github.com/Peijun1122/ERA-Det/releases/tag/v1.0) holds the trained weights of ERA-Det and of FlexEvent with asymmetric-resolution fusion, for the three datasets and the seeds 0, 1 and 2. Every file is named after its recipe and seed, `<recipe>_s<seed>.pth`, and holds the moving average of the weights at the checkpoint that the paper evaluates. `sha256.txt` lists the checksums.
+
+| Dataset | ERA-Det | ERA-Det without routing |
+|---|---|---|
+| DSEC-Det, two classes | `era_det_s0.pth`, `_s1`, `_s2` | `flexevent_arf_s0.pth`, `_s1`, `_s2` |
+| DSEC-Det, eight-class protocol | `era_det_8class_s0.pth`, `_s1`, `_s2` | `flexevent_arf_8class_s0.pth`, `_s1`, `_s2` |
+| PKU-DDD17-Car | `ddd17_era_det_s0.pth`, `_s1`, `_s2` | `ddd17_flexevent_arf_s0.pth`, `_s1`, `_s2` |
+| PKU-DAVIS-SOD | `sod_era_det_s0.pth`, `_s1`, `_s2` | `sod_flexevent_arf_s0.pth`, `_s1`, `_s2` |
+
+A downloaded file replaces the training of step 3. It is the `checkpoint` of the evaluation commands of step 4, and a DSEC-Det model is also the `training.init_checkpoint` of its PKU models:
+
+```bash
+wget -P checkpoints https://github.com/Peijun1122/ERA-Det/releases/download/v1.0/era_det_s0.pth
+python test_global.py recipe=era_det checkpoint=checkpoints/era_det_s0.pth results_file=results/era_det_s0_global.json
+```
 
 ## License
 
-MIT License; see [LICENSE](LICENSE). The code builds on FlexEvent and RVT, both released under the MIT License. Parts of `models/detection/yolox` come from YOLOX and parts of `models/layers/maxvit` from timm, both under the [Apache License 2.0](licenses/Apache-2.0.txt), and `data/genx_utils/collate_from_pytorch.py` comes from [PyTorch](licenses/PyTorch.txt). The datasets and the FlexEvent weights are subject to their own terms.
+MIT License; see [LICENSE](LICENSE). The code builds on FlexEvent and RVT, both released under the MIT License. Parts of `models/detection/yolox` come from YOLOX and parts of `models/layers/maxvit` from timm, both under the [Apache License 2.0](licenses/Apache-2.0.txt), and `data/genx_utils/collate_from_pytorch.py` comes from [PyTorch](licenses/PyTorch.txt). The trained weights are fine-tuned from the FlexEvent weights, which are subject to their own terms, as are the datasets.
 
 ## Citation
 
